@@ -1,0 +1,40 @@
+name: Refresh notices
+
+on:
+  schedule:
+    - cron: "47 11 * * *"   # daily, after the District's overnight data load
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: refresh-notices
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils && pip install python-dateutil
+      - run: python -m unittest discover tests
+      - run: python scripts/collect_notices.py
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data feeds
+          git diff --cached --quiet && exit 0
+          git commit -qm "Refresh notices"
+          git pull -q --rebase
+          git push -q
+      # Commits made by a workflow do not always start a Pages build on their own.
+      - name: Rebuild the site
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANC 1A Notice Center</title>
+<meta name="description" content="Permits, licenses, zoning cases, street projects, hearings and deadlines in Columbia Heights, by Single-Member District.">
+<link rel="icon" href="assets/anc1a.png">
+<link rel="alternate" type="application/rss+xml" title="ANC 1A notices" href="feeds/all.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/leaflet.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#list">Skip to notices</a>
+<header class="top">
+  <img src="assets/anc1a.png" alt="ANC 1A" width="48" height="48">
+  <div class="brand">
+    <h1>Columbia Heights Notice Center</h1>
+    <p>Advisory Neighborhood Commission 1A <span id="updated"></span></p>
+  </div>
+  <nav><a href="https://athomas-davis.github.io/anc1A-311/">311 dashboard</a><a href="#subscribe">Subscribe</a></nav>
+</header>
+
+<section class="where" aria-label="Choose a district">
+  <div class="smds" id="smds" role="group" aria-label="Single-Member District"></div>
+  <form id="find" autocomplete="off">
+    <label for="addr">Don't know your district?</label>
+    <input id="addr" type="search" placeholder="Enter your address, e.g. 1400 Irving St NW">
+    <button>Find it</button>
+    <output id="found" for="addr"></output>
+  </form>
+</section>
+
+<main>
+  <div class="col">
+    <section aria-labelledby="up-h">
+      <h2 id="up-h">Deadlines and hearings</h2>
+      <ol id="upcoming" class="upcoming"></ol>
+      <button id="up-more" class="link" hidden></button>
+    </section>
+
+    <section aria-labelledby="all-h" id="list">
+      <h2 id="all-h">Notices</h2>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Search address, business, case number" aria-label="Search notices">
+        <select id="cat" aria-label="Subject"></select>
+        <select id="stage" aria-label="Stage">
+          <option value="">Any stage</option>
+          <option value="proposed">Not yet decided</option>
+          <option value="decided">Issued or decided</option>
+          <option value="event">Meetings</option>
+        </select>
+        <select id="agency" aria-label="Agency"></select>
+      </div>
+      <p class="count"><span id="count" role="status"></span> <button id="routine" class="link"></button> <button id="clear" class="link" hidden>Clear filters</button></p>
+      <ol id="items" class="items"></ol>
+      <button id="more" class="more" hidden></button>
+    </section>
+  </div>
+  <aside>
+    <div id="map" role="region" aria-label="Map of notices"></div>
+    <p class="legend"><span class="k1">Deadline or hearing ahead</span><span class="k2">Not yet decided</span><span class="k3">Issued or decided</span></p>
+    <section id="subscribe">
+      <h2>Subscribe to <span id="sub-name"></span></h2>
+      <p><a id="sub-ics">Add deadlines and hearings to your calendar</a></p>
+      <p><a id="sub-rss">Follow new notices by RSS</a></p>
+      <p class="fine">Both update daily and follow the district selected above. For email alerts, paste the RSS address into an RSS-to-email service.</p>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <section>
+    <h2>Where this comes from</h2>
+    <ul id="sources" class="sources"></ul>
+  </section>
+  <section>
+    <h2>Not included yet</h2>
+    <p>These sources have no public feed this page can read. Check them directly.</p>
+    <ul>
+      <li><a href="https://scout.dob.dc.gov/">Building permit applications still under review</a> (only issued permits are published as data)</li>
+      <li><a href="https://www.dcregs.dc.gov/">D.C. Register</a>: proposed rules, grant announcements and agency hearings</li>
+      <li><a href="https://lims.dccouncil.gov/">D.C. Council legislation</a></li>
+      <li><a href="https://planning.dc.gov/">Historic preservation reviews</a></li>
+      <li>Agency surveys and engagement pages. The District's PublicInput pages now read "no longer available".</li>
+    </ul>
+  </section>
+  <p class="fine">Unofficial. This page gathers public records to help neighbors find them, and does not replace any notice the law requires. Confirm dates with the agency before relying on them. Built in the spirit of <span>ANC 1A Resolution 26-0032</span>.</p>
+</footer>
+<script src="assets/leaflet.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
